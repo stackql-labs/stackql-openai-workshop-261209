@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+.stackql/
+
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+teaching-review/
+.env
+.env.*
+.aws/
