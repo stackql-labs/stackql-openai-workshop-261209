@@ -45,6 +45,25 @@ python -m pip install -r education/openai-stackql-workshop/practical-materials/e
 python -c "from agents import Agent, Runner; from agents.mcp import MCPServerStdio"
 ```
 
+Let us now check `stackql` itself and also access to `aws`, kick off a shell session (ctrl + C to exit) with `stackql shell`.  Then, type the following semicolon delimited commands:
+
+```sql
+
+registry pull aws v26.08.00444;
+
+show providers;
+
+show services in aws like 's3%';
+
+show resources in aws.s3 like 'bucket%';
+
+describe aws.s3.buckets;
+
+select name, creation_date, region from aws.s3.buckets where region = 'ap-southeast-2';
+
+
+```
+
 Run this smoke test before continuing. It starts the same read-only stackql MCP
 server that Demo 2 uses.
 
@@ -74,6 +93,8 @@ python education/openai-stackql-workshop/practical-materials/examples/launch_cod
 Complete [Demo 1](01-demo-agents-sdk-quickstart.md) for the API and model smoke test. Before Demo 2, sign in to your AWS access portal and store credentials as detailed in [the sso doc](sso.md). For example, under **Access keys**, copy **Set AWS environment variables** into this terminal. If your instructor supplied a separate AWS env file instead, export its path as WORKSHOP_AWS_ENV. It must contain only AWS credentials for your sandbox. Fresh credentials are required when they expire.
 
 ```bash
+stackql exec "REGISTRY PULL aws v26.08.00444;"
+
 stackql exec "SHOW PROVIDERS;"
 ```
 
