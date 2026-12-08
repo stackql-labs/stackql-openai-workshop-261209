@@ -4,13 +4,10 @@ Run all command blocks from the repository root.
 
 ## Install the workshop tools
 
-1. **stackql.** Install the instructor-provided build for your system and CPU,
-   and put the executable on PATH as `stackql`.
-   If the instructor directs you to the public release, use the official
-   installation instructions for your platform. [stackql downloads and installation](https://stackql.io/docs/installing-stackql)
+1. **stackql.** Install `stackql` [from the official site](https://stackql.io/installing-stackql).
 2. **Python.** Install Python 3.13 using the official instructions for your
-   platform. Confirm that the interpreter on PATH includes `venv`.
-   [Python downloads](https://www.python.org/downloads/)
+   platform.
+   [Python downloads](https://www.python.org/downloads/).
 3. **Codex CLI.** Use the official Codex CLI installer for your platform.
    [Codex CLI installation](https://github.com/openai/codex#installing-and-running-codex-cli)
 
@@ -44,6 +41,7 @@ Activate the environment with the command for your terminal.
 
 ```bash
 python -m pip install -r education/openai-stackql-workshop/practical-materials/examples/requirements.txt
+
 python -c "from agents import Agent, Runner; from agents.mcp import MCPServerStdio"
 ```
 
