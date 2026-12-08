@@ -45,6 +45,28 @@ python -m pip install -r education/openai-stackql-workshop/practical-materials/e
 python -c "from agents import Agent, Runner; from agents.mcp import MCPServerStdio"
 ```
 
+## Authenticate
+
+Check that your OpenAI API key is available in this terminal.
+
+```bash
+python -c "import os; print('OPENAI_API_KEY is set') if os.getenv('OPENAI_API_KEY') else exit('OPENAI_API_KEY is missing')"
+```
+
+If it is missing, set `OPENAI_API_KEY` in your environment and run the check again.
+
+
+Sign in to your AWS access portal and store credentials as detailed in [the sso doc](sso.md). For example, under **Access keys**, copy **Set AWS environment variables** into this terminal. If your instructor supplied a separate AWS env file instead, export its path as WORKSHOP_AWS_ENV. It must contain only AWS credentials for your sandbox. Fresh credentials are required when they expire.  I **think** these will last 8 hours today so should not be an issue in the workshop.
+
+Fun fact:
+
+> You can check your IDC assumed role with stackql.
+
+```bash
+stackql exec "SELECT account, arn FROM aws.sts.caller_identities WHERE region = 'us-east-1';"
+```
+
+
 Let us now check `stackql` itself and also access to `aws`, kick off a shell session (ctrl + C to exit) with `stackql shell`.  Then, type the following semicolon delimited commands:
 
 ```sql
@@ -65,7 +87,7 @@ select name, creation_date, region from aws.s3.buckets where region = 'ap-southe
 ```
 
 Run this smoke test before continuing. It starts the same read-only stackql MCP
-server that Demo 2 uses.
+server used in demo materials.
 
 ```bash
 python education/openai-stackql-workshop/practical-materials/examples/check_mcp.py
@@ -74,38 +96,4 @@ python education/openai-stackql-workshop/practical-materials/examples/check_mcp.
 If the check fails, run `command -v stackql` and confirm the workshop binary is
 first on PATH.
 
-## Authenticate
 
-Check that your OpenAI API key is available in this terminal.
-
-```bash
-python -c "import os; print('OPENAI_API_KEY is set') if os.getenv('OPENAI_API_KEY') else exit('OPENAI_API_KEY is missing')"
-```
-
-If it is missing, set `OPENAI_API_KEY` in your environment and run the check again.
-
-Sign Codex in with the same key for Demo 2.
-
-```bash
-python education/openai-stackql-workshop/practical-materials/examples/launch_codex.py --login
-```
-
-Complete [Demo 1](01-demo-agents-sdk-quickstart.md) for the API and model smoke test. Before Demo 2, sign in to your AWS access portal and store credentials as detailed in [the sso doc](sso.md). For example, under **Access keys**, copy **Set AWS environment variables** into this terminal. If your instructor supplied a separate AWS env file instead, export its path as WORKSHOP_AWS_ENV. It must contain only AWS credentials for your sandbox. Fresh credentials are required when they expire.
-
-```bash
-stackql exec "REGISTRY PULL aws v26.08.00444;"
-
-stackql exec "SHOW PROVIDERS;"
-```
-
-The examples default to region `ap-southeast-2` and deployment `pilot`. For a different sandbox, set `WORKSHOP_REGION` and `WORKSHOP_DEPLOYMENT` in your environment. If AWS is absent
-from the provider list, install it with `stackql exec "REGISTRY PULL aws v26.08.00444;"`.
-
-Run the identity check using the same credentials you will give the MCP server.
-If you use an AWS credentials file, add `--env.file="path/to/credentials.yaml"` after `stackql`.
-
-```bash
-stackql exec "SELECT account, arn FROM aws.sts.caller_identities WHERE region = 'us-east-1';"
-```
-
-Verify the expected account and role before moving on. The AWS portal credentials let new CLI and MCP processes authenticate. Native stackql interactive sign-in is scoped to its own shell.
