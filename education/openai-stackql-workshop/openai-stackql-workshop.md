@@ -1,9 +1,22 @@
 # OpenAI and stackql workshop
 
-Work from the repository root for all shell commands. Start with the
-[setup check](practical-materials/00-setup.md), then follow the
-[demos and student labs](practical-materials/README.md).
+Work from the repository root for all shell commands.
 
-Use your assigned AWS sandbox for the labs. The
+## Main flow
+
+**The numbered demos and labs are the main flow of this workshop, and must be
+completed in order.**
+
+1. Complete the [setup check](practical-materials/00-setup.md).
+2. Follow the [AWS SSO sign-in and credential instructions](practical-materials/sso.md).
+3. Work through every numbered demo and lab in the
+   [practical materials](practical-materials/README.md), in the order shown.
+
+The setup and SSO documents are prerequisites; the demos and labs are the
+primary learning material. Use your assigned AWS sandbox for the labs.
+
+### Some intro stackql queries
+
+The
 [FinOps](practical-materials/classroom-inventory.md#finops-inventory) and
 [DevSecOps](practical-materials/classroom-inventory.md#devsecops-inventory) inventory queries list the volumes used in the exercises.
