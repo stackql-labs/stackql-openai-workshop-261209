@@ -1,6 +1,6 @@
 # Demo 3 · Propose and file a FinOps change
 
-**3:45–4:00 pm · Demonstrator**
+**Demonstrator**
 
 **Before the demo.** Complete [workshop setup](00-setup.md) and sign in with a rehearsal role that has `ssm:CreateOpsItem` in the sandbox region.
 

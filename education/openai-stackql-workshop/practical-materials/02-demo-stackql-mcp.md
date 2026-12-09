@@ -1,6 +1,6 @@
 # Demo 2 · Live stackql MCP in Codex and Python
 
-**2:15–2:30 pm · Demonstrator**
+**Demonstrator**
 
 1. In the repository-root terminal, verify the read-only AWS identity using the [setup check](00-setup.md).
 2. Start Codex with the credentials checked in Setup 0. This command uses

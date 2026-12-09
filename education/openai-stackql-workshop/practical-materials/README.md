@@ -1,6 +1,6 @@
 # Practical materials
 
-These materials are for the practical sub section of the workshop.
+These materials are for the self-contained practical sub section of the workshop.
 
 
 Run all shell commands from the repository root. Start with the [setup check](00-setup.md).

@@ -1,6 +1,6 @@
 # Lab 3 · Approve and verify one change
 
-**4:30–4:45 pm · Student exercise**
+**Student exercise**
 
 Use the agent from [Demo 2](02-demo-stackql-mcp.md). The live exercise uses the disposable FinOps EBS volume. The instructor supplies a write-role credential file and the exact allowed volume ID for your sandbox. That role must allow the reads used for verification and scope ec2:DeleteVolume to the designated fixture. The WorkshopAudit-pilot role can read inventory and file OpsItems.
 

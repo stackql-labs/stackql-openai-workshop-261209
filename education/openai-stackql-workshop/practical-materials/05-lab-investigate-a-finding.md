@@ -1,6 +1,6 @@
 # Lab 2 · Investigate a finding
 
-**4:00–4:30 pm · Student exercise**
+**Student exercise**
 
 Extend the Lab 1 prompt in your own workspace and keep the read role. Choose one track. Run every command from the repository root.
 

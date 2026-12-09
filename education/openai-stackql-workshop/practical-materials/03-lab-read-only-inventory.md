@@ -1,6 +1,6 @@
 # Lab 1 · Build a read-only inventory and audit agent
 
-**2:30–3:00 pm · Student exercise**
+**Student exercise**
 
 Use the read-only role and the Python MCP script from [Demo 2](02-demo-stackql-mcp.md). Run from the repository root.
 

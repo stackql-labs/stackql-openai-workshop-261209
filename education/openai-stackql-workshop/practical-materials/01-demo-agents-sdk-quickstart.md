@@ -1,11 +1,9 @@
 # Demo 1 · Build an agent with one function tool
 
-**1:45–2:00 pm · Demonstrator and student code-along**
+**Demonstrator**
 
-This is the first item in the workshop's **main flow**. Complete the numbered
-demos and student labs in the order listed in the
-[practical materials](README.md); they are the primary workshop content, not
-optional exercises.
+Follow the order in the [practical materials](README.md). The demonstrator runs
+the demos, and students complete the labs.
 
 1. Open a terminal at the repository root and activate .venv from the [setup check](00-setup.md).
    Before continuing to Demo 2, complete the
