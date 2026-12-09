@@ -1,27 +1,24 @@
-# Lab 2 · Investigate a finding
+# Lab 2 · FinOps storage investigation
 
-**4:00–4:30 pm · Student exercise**
+**Student exercise**
 
-Extend the Lab 1 prompt in your own workspace and keep the read role. Choose one track. Run every command from the repository root.
-
-| Track | Starting evidence | Deliverable |
-| --- | --- | --- |
-| FinOps | [Classroom volume inventory](classroom-inventory.md#finops-inventory) | Identify unattached volumes, estimate monthly storage cost using the instructor-supplied regional price, and recommend an action for the disposable volume. |
-| DevSecOps / CSPM | [Classroom encryption inventory](classroom-inventory.md#devsecops-inventory) | Compare encryption on both fixtures. Report actual state and recommend a response only if you find a gap. |
-| SRE | Instructor-supplied service and health fixture | Identify unhealthy or stopped components, distinguish observed symptoms from hypotheses, and propose a recovery check. |
-| Entitlements | Instructor-supplied IAM fixture and policy read access | Cite the principal and effective policy evidence, then recommend a least-privilege change. |
-
-The checked-in collections seed FinOps and DevSecOps. Choose SRE or Entitlements only if the instructor supplied their fixtures and read grants. The Sydney DevSecOps pilot currently shows two encrypted volumes. Treat that as an observed result and use the FinOps disposable fixture for the approved change in Lab 3.
-
-1. Ask the agent to discover the relevant resource and retrieve live evidence.
-2. Verify one reported identifier and attribute with the collection query.
-3. Record the resource ID, evidence, impact, recommended action, and a follow-up query. If the data does not show a finding, report the tested control and its result.
-
-### Catch-up prompts
+Use the target AWS account and your assigned region and deployment. Run commands from the repository root. Use the [FinOps inventory](classroom-inventory.md#finops-inventory) to verify the agent’s results. Ask the instructor for the regional rate and currency for each volume type you price. The student SSO role needs `ssm:CreateOpsItem` to file the ticket and `ssm:DescribeOpsItems` and `ssm:GetOpsItem` to verify it in OpsCenter.
 
 ```bash
-python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Find unattached FinOps classroom volumes tagged for the configured deployment. Identify delete candidate and control. Report provisioned GiB, cost formula and the proposed action with evidence."
-
-python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Find both DevSecOps EBS fixtures tagged for the configured deployment in the configured region. Report encryption status and IDs, and explain only the evidence returned."
-
+python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "List the FinOps volumes for the configured deployment. Report their IDs, state, size, type, and fixture tags."
 ```
+
+1. **Inventory.** Which volumes are in scope? Record their IDs, states, types, provisioned GiB, and tags that identify the candidate and control. Verify one row against the collection query.
+2. **Triage.** Which volume should the owner review first? Explain how its state and fixture tags affect your recommendation. How would your answer change if it were in use?
+3. **Estimate.** What is the monthly storage estimate for the review candidate, the control, and the pair together? Show the rate, currency, and arithmetic. If pricing is unavailable, report the formula and the missing input.
+4. **Investigate.** What evidence would distinguish unused storage from a volume retained for recovery or another operational purpose? Find one additional read-only signal if available and explain what it establishes.
+5. **Report.** Write a short handoff for the resource owner. Include the candidate ID, scope, estimated cost, one limitation, and the decision you need from the owner.
+6. **File and verify.** File one `cost_management` OpsItem for the verified candidate using the prompt below. Record the ID, inspect the evidence and target in OpsCenter, and rerun the inventory to verify both fixtures are present. If evidence is missing, record the blocker before filing.
+
+```bash
+python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py --raise-ticket "Use the FinOps fixture tags to verify the available review candidate for the configured deployment. File one cost_management OpsItem asking its owner to validate retention and review storage cost. Include the observed size, type and state and report the OpsItem ID."
+```
+
+### Extension project
+
+Build a ranked review list of other available EBS volumes within the instructor-approved scope. Group by volume type, estimate storage cost where rates are known, and explain how retention exceptions and missing owner tags affect ranking. Present the top three or all candidates if fewer exist.

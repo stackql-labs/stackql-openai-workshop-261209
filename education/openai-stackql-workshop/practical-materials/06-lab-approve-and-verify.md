@@ -1,29 +1,24 @@
-# Lab 3 · Approve and verify one change
+# Lab 3 · SecOps encryption investigation
 
-**4:30–4:45 pm · Student exercise**
+**Student exercise**
 
-Use the agent from [Demo 2](02-demo-stackql-mcp.md). The live exercise uses the disposable FinOps EBS volume. The instructor supplies a write-role credential file and the exact allowed volume ID for your sandbox. That role must allow the reads used for verification and scope ec2:DeleteVolume to the designated fixture. The WorkshopAudit-pilot role can read inventory and file OpsItems.
-
-1. Run the [FinOps inventory](classroom-inventory.md#finops-inventory) in your own sandbox and deployment. Record the delete candidate and the control. Check your designated candidate is available and unattached.
-
-2. From the repository root, verify the account and write role. Replace `write-credentials.yaml` with the credential file path supplied by the instructor. Replace `vol-ID` with your assigned volume ID in the commands below.
-
-```text
-stackql --env.file="write-credentials.yaml" exec "SELECT account, arn FROM aws.sts.caller_identities WHERE region = 'us-east-1';"
-```
-
-3. Try a rejection first. Verify the candidate is still visible.
+Use the target AWS account and your assigned region and deployment. Run commands from the repository root. Use the [encryption inventory](classroom-inventory.md#devsecops-inventory) to verify the agent’s results. The student SSO role needs `ssm:CreateOpsItem` to file the ticket and `ssm:DescribeOpsItems` and `ssm:GetOpsItem` to verify it in OpsCenter.
 
 ```bash
-python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py --approve-delete --write-env "write-credentials.yaml" --volume-id vol-ID --reject-only "Propose deleting the designated unattached FinOps classroom volume. Stop after the decision."
+python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Compare encryption on the SecOps EBS fixtures in the configured deployment. Report IDs, state, encryption values, and any query errors."
 ```
 
-4. Run again without --reject-only. Compare the displayed SQL with your recorded ID and region. If it matches, type **approve**. Any other response rejects the proposal.
+1. **Inventory.** Which volumes were returned? Record their IDs, types, states, and encryption values. Verify one row using the collection query.
+2. **Evaluate.** Which volumes pass the encryption-at-rest check? Explain how you would classify an explicit false value, an unavailable value, and a failed query.
+3. **Investigate.** Can you identify each encrypted volume’s KMS key and determine whether it meets the instructor’s policy? Discover the relevant fields and read permissions. Record the evidence you obtained and any remaining gap.
+4. **Prioritize.** Pick one volume for follow-up. What should the owner check first, and why? If both fixtures are encrypted, choose a validation question such as key ownership or policy compliance.
+5. **Report.** Write a short SecOps handoff that distinguishes observed facts, confirmed gaps, and open checks. Include the scope, affected ID, and an evidence query a reviewer can rerun.
+6. **File and verify.** Create one `security` OpsItem for your selected volume using the prompt below. Record the ID and verify the evidence and target in OpsCenter. A passing volume can have a validation ticket that states the passing result and the open check. If the inventory fails or the target cannot be verified, record the blocker before filing.
 
 ```bash
-python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py --approve-delete --write-env "write-credentials.yaml" --volume-id vol-ID "Verify the designated FinOps volume is unattached, propose its deletion, and verify the result with SELECT."
+python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py --raise-ticket "Verify the SecOps EBS fixtures in the configured deployment. File one security OpsItem for a verified volume. If encryption is false, cite the confirmed gap. If both are encrypted, ask the owner to validate key ownership or policy and state that encryption passed. Report the OpsItem ID."
 ```
 
-5. Use your original read-only inventory query. Verify the candidate is absent and the control still exists. If status is deleting, wait for it to disappear before claiming success. Report the proposed SQL, approval decision and before-and-after evidence.
+### Extension project
 
-If you were given read-only access only, complete the proposal from Lab 2 and inspect the instructor's recorded approval and verification trace. The SDK gates the write tool, the exercise checks its exact SQL, and IAM scopes the live action.
+Compare a second instructor-approved deployment or region. Report counts of passing, failing, and unknown volumes by scope. Record denied or incomplete queries separately, and explain what your results support about overall control coverage.
