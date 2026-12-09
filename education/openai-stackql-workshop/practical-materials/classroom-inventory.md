@@ -1,6 +1,6 @@
 # Classroom inventory
 
-From the repository root, run these queries in the authenticated stackql shell. For the FinOps and SecOps exercises, use the Ryuk credentials and the assigned region and deployment tag.
+From the repository root, run these queries in the authenticated stackql shell. For the FinOps and SecOps exercises, use credentials for the target AWS account and the assigned region and deployment tag.
 
 ## FinOps inventory
 
