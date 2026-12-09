@@ -1,5 +1,8 @@
 # Practical materials
 
+These materials are for the practical sub section of the workshop.
+
+
 Run all shell commands from the repository root. Start with the [setup check](00-setup.md).
 
 | Sydney time | Material | Checkpoint |
