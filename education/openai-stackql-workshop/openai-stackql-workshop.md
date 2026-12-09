@@ -1,6 +1,11 @@
 # OpenAI and stackql workshop
 
-Work from the repository root for all shell commands.
+This course material is structured around `OpenAI` agentic investiagtion and management of an `aws` tenancy.  You will be given access credentials in support of this:
+
+- An API key for `OpenAI`.
+- A password and login URL for single sign on (sso) through `entraid`, to `aws`.
+
+> Work from the repository root for all shell commands.
 
 ## Main flow
 

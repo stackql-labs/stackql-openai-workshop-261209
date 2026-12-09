@@ -21,5 +21,7 @@ The checked-in collections seed FinOps and DevSecOps. Choose SRE or Entitlements
 
 ```bash
 python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Find unattached FinOps classroom volumes tagged for the configured deployment. Identify delete candidate and control. Report provisioned GiB, cost formula and the proposed action with evidence."
+
 python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Find both DevSecOps EBS fixtures tagged for the configured deployment in the configured region. Report encryption status and IDs, and explain only the evidence returned."
+
 ```
