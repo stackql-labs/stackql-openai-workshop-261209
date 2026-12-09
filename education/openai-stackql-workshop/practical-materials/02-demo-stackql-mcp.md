@@ -1,13 +1,27 @@
 # Demo 2 · Live stackql MCP in Codex and Python
 
-**2:15–2:30 pm · Demonstrator**
+**Demonstrator**
 
 1. In the repository-root terminal, verify the read-only AWS identity using the [setup check](00-setup.md).
 2. Start Codex with the credentials checked in Setup 0. This command uses
    `WORKSHOP_AWS_ENV` if you set it, or inherits the credentials exported in your terminal.
 
+This is a convenience wrapper:
+
 ```bash
 python education/openai-stackql-workshop/practical-materials/examples/launch_codex.py
+```
+
+Otherwise, you can do it manually:
+
+```bash
+
+codex \
+  -c 'mcp_servers.workshop_stackql.command="stackql"' \
+  -c 'mcp_servers.workshop_stackql.args=["mcp","--mcp.server.type=stdio","--mcp.config={\"server\":{\"mode\":\"read_only\"}}"]' \
+  -c 'mcp_servers.workshop_stackql.env_vars=["AWS_ACCESS_KEY_ID","AWS_SECRET_ACCESS_KEY","AWS_SESSION_TOKEN"]' \
+  -c 'mcp_servers.workshop_stackql.enabled_tools=["list_providers","list_services","list_resources","list_methods","describe_method","validate_select_query","run_select_query"]'
+
 ```
 
 3. In Codex, enter: “Use the workshop stackql server to discover the EC2 volumes method and list unattached volumes in ap-southeast-2. Report the IDs and states.” Show the tool calls and one matching AWS row, then exit Codex.  You sould see something like Figure CX-1.
@@ -18,7 +32,7 @@ python education/openai-stackql-workshop/practical-materials/examples/launch_cod
 **Figure CX-1**: Codex EC2 volumes listing.
 
 
-4. Open the [Python agent](examples/inventory_agent.py) and show how it connects to stackql. Use this script for all three labs. Demo 3 uses ticket mode and Lab 3 uses the optional write mode.
+4. Open the [Python agent](examples/inventory_agent.py) and show how it connects to stackql. Use this script for all three labs. Demo 3 and Labs 2 and 3 use ticket mode for follow-up.
 
 ```bash
 python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "List unattached EBS volumes and cite their volume IDs."
