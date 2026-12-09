@@ -11,3 +11,5 @@ teaching-review/
 .env
 .env.*
 .aws/
+traces/
+node_modules/
