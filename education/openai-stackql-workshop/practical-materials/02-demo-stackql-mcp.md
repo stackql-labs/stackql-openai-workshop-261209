@@ -32,7 +32,7 @@ codex \
 **Figure CX-1**: Codex EC2 volumes listing.
 
 
-4. Open the [Python agent](examples/inventory_agent.py) and show how it connects to stackql. Use this script for all three labs. Demo 3 uses ticket mode and Lab 3 uses the optional write mode.
+4. Open the [Python agent](examples/inventory_agent.py) and show how it connects to stackql. Use this script for all three labs. Demo 3 and Labs 2 and 3 use ticket mode for follow-up.
 
 ```bash
 python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "List unattached EBS volumes and cite their volume IDs."

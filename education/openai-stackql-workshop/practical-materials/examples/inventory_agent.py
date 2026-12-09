@@ -96,12 +96,13 @@ async def main():
     if args.raise_ticket:
         agent_tools.append(remediation_ticket_tool(region, env_file, child_env))
         instructions += (
-            "Use inventory evidence to confirm the available, unattached delete candidate "
-            "for the configured deployment before proposing a change. If confirmed, call "
-            "raise_remediation_ticket once and report the returned OpsItem ID. "
-            "Use remediation_class cost_management and a priority from 1 (most urgent) "
-            "to 10. Supply SQL in this exact format: "
-            f"DELETE FROM aws.ec2.volumes WHERE volume_id = 'vol-ID' AND region = '{region}';"
+            " Verify the target volume and its fixture tags in the configured deployment "
+            "using successful read-only inventory before filing a ticket. For cost management, "
+            "confirm the target is the available FinOps review candidate, not the control. "
+            "For security, distinguish a confirmed encryption gap from an open validation check. "
+            "Call raise_remediation_ticket once with the observed volume ID, evidence and "
+            "requested owner follow-up, the appropriate remediation class, and a priority from "
+            "1 (most urgent) to 10. Report the returned OpsItem ID."
         )
     if expected_sql:
         instructions += (
