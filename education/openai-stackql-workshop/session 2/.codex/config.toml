@@ -1,0 +1,14 @@
+# Session 2 demo, step 1: the StackQL MCP server in Codex, no code.
+# Codex loads this file only when started from the session 2 folder, and only once you trust the project.
+# Codex does not read .env: load the AWS keys into the shell first (see demo.md).
+
+[mcp_servers.workshop_stackql]
+command = "stackql"
+# Read-only server, with an audit log of every tool call in session 2/logs, as in the Agents SDK scripts.
+args = ["mcp", "--mcp.server.type=stdio", "--mcp.config", '{"server":{"mode":"read_only","audit":{"file":{"dir":"logs"}}}}']
+# The server process gets these variables from the shell, by name, and nothing else of ours.
+env_vars = ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"]
+# Discovery and read tools only. The write tools never reach the model.
+enabled_tools = ["list_services", "list_resources", "list_methods", "describe_method", "validate_select_query", "run_select_query"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
