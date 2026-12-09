@@ -89,16 +89,20 @@ async def main():
     instructions = (
         f"Use stackql in AWS region {region} and classroom deployment {deployment} by default. "
         "Discover the service, resource, and method, describe the method, validate SELECT syntax, "
-        "then run the SELECT. Treat query messages as evidence of failures. Cite resource IDs "
+        "then run the SELECT. In SQL FROM clauses use provider.service.resource, without "
+        "the discovered method name. Treat query messages as evidence of failures. Cite resource IDs "
         "and distinguish missing permissions or fixtures from an empty successful result."
     )
     agent_tools = []
     if args.raise_ticket:
         agent_tools.append(remediation_ticket_tool(region, env_file, child_env))
         instructions += (
-            " Verify the target volume and its fixture tags in the configured deployment "
+            " Query aws.ec2.volumes for ticket evidence. Use the EC2 filter parameter with "
+            "classware and deployment tags. The FinOps classware tag is "
+            "classware-finops-investigation and the SecOps tag is classware-devsecops-investigation. "
+            "Verify the target volume and its fixture tags in the configured deployment "
             "using successful read-only inventory before filing a ticket. For cost management, "
-            "confirm the target is the available FinOps review candidate, not the control. "
+            "confirm the target is available and its Name tag ends with delete-candidate. "
             "For security, distinguish a confirmed encryption gap from an open validation check. "
             "Call raise_remediation_ticket once with the observed volume ID, evidence and "
             "requested owner follow-up, the appropriate remediation class, and a priority from "
@@ -109,6 +113,11 @@ async def main():
             f" Use this exact mutation SQL only if requested: {expected_sql} "
             "First confirm the target is an unattached classroom fixture. Propose at most one mutation. "
             "After an approved change, query again and report what you verified. After a rejection stop."
+        )
+    else:
+        instructions += (
+            " Refuse requests to change AWS infrastructure. Do not provide mutation SQL "
+            "or ask for approval to run it. Ticket mode can record the requested follow-up."
         )
 
     async with MCPServerStdio(

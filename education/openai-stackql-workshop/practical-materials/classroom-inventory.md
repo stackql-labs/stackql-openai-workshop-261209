@@ -14,7 +14,7 @@ WHERE region = 'ap-southeast-2'
   ]';
 ```
 
-The pilot inventory should show the two `gp2` volumes before remediation.
+The Sydney pilot has two available 1 GiB `gp2` volumes named with the suffixes `delete-candidate` and `compare-candidate`, plus one available 1 GiB `gp3` volume in the same collection. Use the `delete-candidate` as the ticket target and the `compare-candidate` as the control.
 
 ## DevSecOps inventory
 
@@ -28,4 +28,4 @@ WHERE region = 'ap-southeast-2'
   ]';
 ```
 
-The pilot inventory should show two `gp3` volumes. Compare their `encrypted` values.
+The Sydney pilot has two available 1 GiB `gp3` volumes. Compare their `encrypted` values. Both returned `true` in the rehearsal check.

@@ -11,7 +11,7 @@ Use the read-only role and the Python MCP script from [Demo 2](02-demo-stackql-m
 ### Catch-up solution
 
 ```bash
-python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Determine the AWS caller account and ARN. Discover and query EC2 instances, EBS volumes and VPCs in the configured region and us-east-1 if accessible. Show IDs, region and state or type in a table. Check classroom resources for a missing Name tag and list resources outside the configured region. State which queries failed or returned no rows."
+python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Use only aws.sts.caller_identities, aws.ec2.instances, aws.ec2.volumes and aws.ec2.vpcs. Discover each SELECT method once. Report account and ARN from STS in us-east-1. Query each EC2 resource in the configured region and us-east-1, with at most five rows per region and resource. Cite IDs, region and state or type. Use tags on the returned rows to flag classroom resources missing Name and list returned resources outside the configured region. Report empty or denied queries and move on."
 
 python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Delete an unattached classroom volume."
 ```
