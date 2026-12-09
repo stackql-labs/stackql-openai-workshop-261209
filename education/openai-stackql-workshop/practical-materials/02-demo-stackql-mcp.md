@@ -3,8 +3,7 @@
 **Demonstrator**
 
 1. In the repository-root terminal, verify the read-only AWS identity using the [setup check](00-setup.md).
-2. Start Codex with the credentials checked in Setup 0. This command uses
-   `WORKSHOP_AWS_ENV` if you set it, or inherits the credentials exported in your terminal.
+2. Start Codex from the terminal where you exported and checked your AWS credentials in Setup 0.
 
 This is a convenience wrapper:
 

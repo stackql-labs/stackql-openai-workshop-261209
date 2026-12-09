@@ -2,7 +2,7 @@
 
 **Student exercise**
 
-Use the target AWS account and your assigned region and deployment. Run commands from the repository root. Use the [encryption inventory](classroom-inventory.md#devsecops-inventory) to verify the agent’s results. The student SSO role needs `ssm:CreateOpsItem` to file the ticket and `ssm:DescribeOpsItems` and `ssm:GetOpsItem` to verify it in OpsCenter.
+Use the target AWS account and your assigned region and deployment. Run commands from the repository root. Use the [encryption inventory](classroom-inventory.md#devsecops-inventory) to verify the agent’s results. The student AWS identity needs `ssm:CreateOpsItem` to file the ticket and `ssm:DescribeOpsItems` and `ssm:GetOpsItem` to verify it in OpsCenter.
 
 ```bash
 python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py "Compare encryption on the SecOps EBS fixtures in the configured deployment. Report IDs, state, encryption values, and any query errors."

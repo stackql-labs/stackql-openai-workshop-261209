@@ -2,9 +2,8 @@ import argparse
 import json
 import os
 import subprocess
-from pathlib import Path
 
-AWS_CREDENTIAL_VARS = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN")
+from aws_credentials import exported_aws_credentials
 
 READ_TOOLS = [
     "list_providers", "list_services", "list_resources", "list_methods",
@@ -25,16 +24,10 @@ def main():
         ).returncode
 
     args = ["mcp", "--mcp.server.type=stdio", '--mcp.config={"server":{"mode":"read_only"}}']
-    env_vars = []
-    if env_file := os.getenv("WORKSHOP_AWS_ENV"):
-        if not Path(env_file).is_file():
-            parser.error("WORKSHOP_AWS_ENV does not point to a file.")
-        args.append("--env.file=" + env_file)
-    else:
-        missing = [name for name in AWS_CREDENTIAL_VARS[:2] if not os.getenv(name)]
-        if missing:
-            parser.error("Export AWS credentials in this terminal or set WORKSHOP_AWS_ENV. Missing: " + ", ".join(missing))
-        env_vars = [name for name in AWS_CREDENTIAL_VARS if os.getenv(name)]
+    try:
+        env_vars = list(exported_aws_credentials(os.environ))
+    except ValueError as error:
+        parser.error(str(error))
     return subprocess.call([
         "codex",
         "-c", 'mcp_servers.workshop_stackql.command="stackql"',
