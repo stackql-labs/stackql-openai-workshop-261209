@@ -7,6 +7,8 @@ import sys
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 
+from aws_credentials import normalize_aws_token
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -14,6 +16,11 @@ def main():
     parser.add_argument("--all-sources", action="store_true", help="Include every OpsItem source.")
     parser.add_argument("--apply", action="store_true", help="Permanently delete the listed OpsItems.")
     args = parser.parse_args()
+
+    try:
+        normalize_aws_token(os.environ)
+    except ValueError as error:
+        parser.error(str(error))
 
     session = boto3.Session(region_name=args.region)
     try:

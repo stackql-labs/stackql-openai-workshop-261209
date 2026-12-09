@@ -56,7 +56,8 @@ python -c "import os; print('OPENAI_API_KEY is set') if os.getenv('OPENAI_API_KE
 If it is missing, set `OPENAI_API_KEY` in your environment and run the check again.
 
 
-Sign in to your AWS access portal and store credentials as detailed in [the sso doc](sso.md). For example, under **Access keys**, copy **Set AWS environment variables** into this terminal. If your instructor supplied a separate AWS env file instead, export its path as WORKSHOP_AWS_ENV. It must contain only AWS credentials for your sandbox. Fresh credentials are required when they expire.  I **think** these will last 8 hours today so should not be an issue in the workshop.
+Use credentials for the target AWS account. Permanent credentials use `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. Temporary credentials also require the matching `AWS_SESSION_TOKEN`. When switching credentials, run `unset AWS_SESSION_TOKEN AWS_SECURITY_TOKEN` before loading the new set. For SSO, follow the [sign-in instructions](sso.md) and refresh credentials when they expire.
+
 
 Fun fact:
 

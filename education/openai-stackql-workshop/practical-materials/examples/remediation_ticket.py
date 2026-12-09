@@ -2,13 +2,12 @@ import asyncio
 import json
 import re
 import sys
-from pathlib import Path
 from typing import Literal
 
 from agents import function_tool
 
 
-def remediation_ticket_tool(region, env_file, credentials):
+def remediation_ticket_tool(region, credentials):
     ticket_id = None
     submission = asyncio.Lock()
 
@@ -23,7 +22,6 @@ def remediation_ticket_tool(region, env_file, credentials):
         nonlocal ticket_id
 
         import boto3
-        import yaml
 
         if not re.fullmatch(r"vol-[0-9a-f]+", volume_id) or not re.fullmatch(r"[a-z0-9-]+", region):
             raise ValueError("Provide a valid EBS volume ID and AWS region.")
@@ -37,11 +35,10 @@ def remediation_ticket_tool(region, env_file, credentials):
         )
 
         def create_ticket():
-            values = yaml.safe_load(Path(env_file).read_text()) if env_file else credentials
             session = boto3.Session(
-                aws_access_key_id=values["AWS_ACCESS_KEY_ID"],
-                aws_secret_access_key=values["AWS_SECRET_ACCESS_KEY"],
-                aws_session_token=values.get("AWS_SESSION_TOKEN"),
+                aws_access_key_id=credentials["AWS_ACCESS_KEY_ID"],
+                aws_secret_access_key=credentials["AWS_SECRET_ACCESS_KEY"],
+                aws_session_token=credentials.get("AWS_SESSION_TOKEN"),
                 region_name=region,
             )
             caller = session.client("sts").get_caller_identity()

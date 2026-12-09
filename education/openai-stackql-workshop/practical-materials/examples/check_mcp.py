@@ -1,7 +1,14 @@
 import asyncio
+import os
 from agents.mcp import MCPServerStdio
 
+from aws_credentials import normalize_aws_token
+
 async def main():
+    try:
+        normalize_aws_token(os.environ)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
     async with MCPServerStdio(
         params={
             "command": "stackql",
