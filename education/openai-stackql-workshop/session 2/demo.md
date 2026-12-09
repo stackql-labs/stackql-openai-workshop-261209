@@ -26,9 +26,11 @@ Do these once on the machine you present from, ahead of the session.
 
    ```bash
    npm install -g @openai/codex
-   codex login
    codex --version
+   codex login
    ```
+
+   If `codex --version` fails with `Missing optional dependency @openai/codex-win32-x64`, see the table at the end of this page.
 
 7. Trust the project in Codex: run `codex` once from the `session 2` folder, accept the trust prompt, and exit. Codex loads `.codex/config.toml` only for a trusted project.
 8. If you have the StackQL plugin for Codex installed, its own `stackql` server loads alongside the workshop server, with all its tools. Turn it off for the demo: set `enabled = false` under `[plugins."stackql@stackql"]` in `~/.codex/config.toml`. Turn it back on afterwards.
@@ -47,7 +49,7 @@ macOS:
 
 ```bash
 set -a; source .env; set +a
-codex mcp list
+codex mcp get workshop_stackql
 codex
 ```
 
@@ -55,11 +57,11 @@ PowerShell:
 
 ```powershell
 Get-Content .env | Where-Object { $_ -match '^[A-Z_]+=' } | ForEach-Object { $name, $value = $_ -split '=', 2; Set-Item "env:$name" $value }
-codex mcp list
+codex mcp get workshop_stackql
 codex
 ```
 
-Show `codex mcp list` first: the server, its arguments, and the variables it receives. Then in Codex, ask:
+Show `codex mcp get workshop_stackql` first: the server, its arguments, the six tools in `enabled_tools`, and the variables it receives, with values masked. Then in Codex, ask:
 
 > What is deployed in my sandbox?
 
@@ -143,6 +145,7 @@ The demo ends here. Participants open [lab.md](lab.md) and start at Setup, with 
 | `credential resolution failed for provider 'aws' ... references empty string` | The AWS keys are not in `.env`, or `.env` is not in the `session 2` folder. For Codex: the keys were not loaded into the shell before `codex` started. |
 | `no provider document for ...` | The AWS provider is not pulled. Run `stackql exec "REGISTRY PULL aws"` from the `session 2` folder. |
 | `stackql` not found, or `spawn stackql ENOENT` | StackQL is not installed, or not on your PATH. |
-| Codex does not list `workshop_stackql` | Codex was not started from the `session 2` folder, or the project is not trusted. |
+| `Missing optional dependency @openai/codex-win32-x64` from any `codex` command | npm could not download the Windows build of that Codex release and skipped it without an error. Codex 0.175.0 has this problem: its Windows package is listed on npm but the download returns 404. Reinstalling `@latest`, as the message suggests, gets the same broken release. Install the previous release instead: `npm install -g @openai/codex@0.174.0`. |
+| `No MCP server named 'workshop_stackql' found`, or Codex does not list `workshop_stackql` | Codex was not started from the `session 2` folder, or the project is not trusted. |
 | Codex lists a `stackql` server as well | The StackQL plugin for Codex is on. See step 8 of Before the demo. |
 | `MaxTurnsExceeded` or `Max turns (30) exceeded` | The agent wandered. Ask a narrower question that names the table, for example `aws.ec2.instances`. |

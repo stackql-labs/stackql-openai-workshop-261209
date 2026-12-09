@@ -12,3 +12,6 @@ env_vars = ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"]
 enabled_tools = ["list_services", "list_resources", "list_methods", "describe_method", "validate_select_query", "run_select_query"]
 startup_timeout_sec = 30
 tool_timeout_sec = 120
+
+[projects.'c:\localgitrepos\stackql\demo-repos\stackql-openai-workshop-261209']
+trust_level = "trusted"
