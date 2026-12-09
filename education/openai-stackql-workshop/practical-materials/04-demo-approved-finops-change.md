@@ -12,5 +12,5 @@ Use the rehearsal deployment in Ryuk and an identity with inventory read access,
 python education/openai-stackql-workshop/practical-materials/examples/inventory_agent.py --raise-ticket "Find the available FinOps review candidate in the configured deployment. Cite the inventory evidence and file one cost_management OpsItem asking the owner to confirm retention and review the recurring storage cost. Report the OpsItem ID."
 ```
 
-4. In **AWS Systems Manager → OpsCenter**, open the returned ID in the rehearsal account and region. Show the evidence query, justification, priority, and target under **Operational data → RemediationRequest**.
+4. While signed in to Ryuk, open the [OpsCenter ticket list in Sydney](https://ap-southeast-2.console.aws.amazon.com/systems-manager/opsitems?region=ap-southeast-2). If rehearsing in another region, switch to that region. Open the returned OpsItem ID and show the evidence query, justification, priority, and target under **Operational data → RemediationRequest**.
 5. Rerun the inventory and show that the candidate and control are both present. The OpsItem records the handoff to the resource owner.

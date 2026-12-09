@@ -2,6 +2,7 @@
 
 These materials are for the self-contained practical sub section of the workshop.
 
+Students will use Codex and the OpenAI Agents SDK with StackQL to query live AWS inventory, investigate storage costs and encryption, and file OpsCenter tickets backed by evidence.
 
 Run all shell commands from the repository root. Start with the [setup check](00-setup.md).
 
